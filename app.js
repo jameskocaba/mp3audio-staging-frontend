@@ -1833,18 +1833,17 @@
             const MID_Y_R = WAVE_TOP + WAVE_H * 0.75;
             const CH_AMP = WAVE_H * 0.22;
 
-            // Background
-            ctx.fillStyle = '#f8fafc';
-            ctx.fillRect(0, 0, W, H);
+            // Transparent glass backdrop so page background image stays visible
+            ctx.clearRect(0, 0, W, H);
 
-            // Top Left lane subtle tint & ±50% amplitude guides
-            ctx.fillStyle = 'rgba(2, 132, 199, 0.045)';
+            // Top Left / Bottom Right lane subtle tints
+            ctx.fillStyle = 'rgba(2, 132, 199, 0.08)';
             ctx.fillRect(0, WAVE_TOP, W, WAVE_H * 0.5);
-            ctx.fillStyle = 'rgba(13, 148, 136, 0.04)';
+            ctx.fillStyle = 'rgba(13, 148, 136, 0.07)';
             ctx.fillRect(0, WAVE_TOP + WAVE_H * 0.5, W, WAVE_H * 0.5);
 
             // L/R divider
-            ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(0, WAVE_TOP + WAVE_H * 0.5);
@@ -1852,20 +1851,20 @@
             ctx.stroke();
 
             // Zero-crossing centerlines for L and R
-            ctx.strokeStyle = 'rgba(2, 132, 199, 0.28)';
+            ctx.strokeStyle = 'rgba(2, 132, 199, 0.44)';
             ctx.beginPath();
             ctx.moveTo(0, MID_Y_L);
             ctx.lineTo(W, MID_Y_L);
             ctx.stroke();
 
-            ctx.strokeStyle = 'rgba(13, 148, 136, 0.28)';
+            ctx.strokeStyle = 'rgba(13, 148, 136, 0.44)';
             ctx.beginPath();
             ctx.moveTo(0, MID_Y_R);
             ctx.lineTo(W, MID_Y_R);
             ctx.stroke();
 
             // Subtle ±50% guide lines
-            ctx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
             ctx.beginPath();
             ctx.moveTo(0, MID_Y_L - CH_AMP * 0.5);
             ctx.lineTo(W, MID_Y_L - CH_AMP * 0.5);
@@ -1877,15 +1876,18 @@
             ctx.lineTo(W, MID_Y_R + CH_AMP * 0.5);
             ctx.stroke();
 
-            // Always-visible LEFT & RIGHT channel labels
+            // Always-visible LEFT & RIGHT channel labels with subtle frosted pill backing
             ctx.font = 'bold 10px ui-monospace, monospace';
-            ctx.fillStyle = 'rgba(3, 105, 161, 0.9)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.fillRect(5, WAVE_TOP + 3, 34, 14);
+            ctx.fillRect(5, WAVE_TOP + WAVE_H * 0.5 + 3, 40, 14);
+            ctx.fillStyle = '#0369a1';
             ctx.fillText('LEFT', 8, WAVE_TOP + 13);
-            ctx.fillStyle = 'rgba(15, 118, 110, 0.9)';
+            ctx.fillStyle = '#0f766e';
             ctx.fillText('RIGHT', 8, WAVE_TOP + WAVE_H * 0.5 + 13);
 
-            // Ruler & bottom tracks lane
-            ctx.fillStyle = '#eef2f6';
+            // Translucent ruler & bottom tracks lane
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.38)';
             ctx.fillRect(0, 0, W, RULER_H);
             ctx.fillRect(0, H - LANE_H, W, LANE_H);
 
@@ -1928,10 +1930,10 @@
 
                 const firstTick = Math.ceil(startSec / tickStep) * tickStep;
                 ctx.font = '10px ui-monospace, monospace';
-                ctx.fillStyle = '#475569';
+                ctx.fillStyle = '#1e293b';
                 for (let t = firstTick; t <= startSec + spanSec; t += tickStep) {
                     const x = ((t - startSec) / spanSec) * W;
-                    ctx.strokeStyle = 'rgba(15, 23, 42, 0.15)';
+                    ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
                     ctx.beginPath();
                     ctx.moveTo(x, RULER_H - 5);
                     ctx.lineTo(x, RULER_H);
@@ -2206,7 +2208,8 @@
             const W = rect.width;
             const H = rect.height;
 
-            ctx.fillStyle = '#e2e8f0';
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.58)';
             ctx.fillRect(0, 0, W, H);
 
             const norm = (db) => Math.max(0, Math.min(1, (db + 60) / 60));
@@ -2221,7 +2224,7 @@
             ctx.fillRect(0, 0, lvl * W, H);
 
             // Subtle segmented studio LED ticks
-            ctx.fillStyle = '#e2e8f0';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
             const segStep = Math.max(6, Math.round(W / 44));
             for (let x = segStep; x < W; x += segStep) {
                 ctx.fillRect(x, 0, 1.5, H);

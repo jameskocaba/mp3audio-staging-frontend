@@ -4,17 +4,21 @@
    ========================================================================== */
 
 :root {
-    --bg-app: #f1f5f9;
-    --bg-panel: #ffffff;
-    --bg-toolbar: #ffffff;
-    --bg-well: #f8fafc;
-    --bg-card: #f8fafc;
-    --border-subtle: rgba(15, 23, 42, 0.10);
-    --border-strong: rgba(15, 23, 42, 0.18);
+    --bg-app: #070d17;
+    --bg-panel: rgba(255, 255, 255, 0.56);
+    --bg-panel-strong: rgba(255, 255, 255, 0.90);
+    --bg-toolbar: rgba(255, 255, 255, 0.68);
+    --bg-well: rgba(255, 255, 255, 0.34);
+    --bg-card: rgba(255, 255, 255, 0.44);
+    --bg-control: rgba(255, 255, 255, 0.72);
+    --bg-control-hover: rgba(255, 255, 255, 0.90);
+    --border-subtle: rgba(15, 23, 42, 0.14);
+    --border-strong: rgba(15, 23, 42, 0.24);
+    --border-glass: rgba(255, 255, 255, 0.50);
 
     --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    --text-secondary: #1e293b;
+    --text-muted: #334155;
 
     --brand-orange: #ea580c;
     --brand-orange-hover: #f97316;
@@ -49,6 +53,24 @@ html, body {
     -webkit-tap-highlight-color: transparent;
 }
 
+body {
+    position: relative;
+    background-color: transparent;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: #070d17;
+    background-image: url('images/luke_studio_right_cyan.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
 .hidden {
     display: none !important;
 }
@@ -70,7 +92,10 @@ html, body {
     gap: 10px;
     padding: 10px 16px;
     background: var(--bg-toolbar);
-    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    border-bottom: 1px solid var(--border-glass);
+    box-shadow: 0 4px 20px rgba(2, 6, 23, 0.22);
     position: sticky;
     top: 0;
     z-index: 40;
@@ -145,7 +170,7 @@ html, body {
     min-height: 40px;
     padding: 7px 12px;
     border-radius: 999px;
-    background: #f8fafc;
+    background: var(--bg-control);
     border: 1px solid var(--border-strong);
     color: var(--text-secondary);
     font-size: 0.8rem;
@@ -181,14 +206,16 @@ html, body {
 
 .studio-card {
     background: var(--bg-panel);
-    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(5px) saturate(135%);
+    -webkit-backdrop-filter: blur(5px) saturate(135%);
+    border: 1px solid var(--border-glass);
     border-radius: var(--radius-lg);
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     min-width: 0;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 /* ==========================================================================
@@ -203,7 +230,7 @@ html, body {
     padding: 9px 14px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-strong);
-    background: #f8fafc;
+    background: var(--bg-control);
     color: var(--text-primary);
     font-size: 0.86rem;
     font-weight: 600;
@@ -219,12 +246,12 @@ html, body {
 }
 
 .studio-btn:hover:not(:disabled) {
-    background: #e2e8f0;
-    border-color: rgba(15, 23, 42, 0.28);
+    background: var(--bg-control-hover);
+    border-color: rgba(15, 23, 42, 0.34);
 }
 
 .studio-btn:disabled {
-    opacity: 0.42;
+    opacity: 0.56;
     cursor: not-allowed;
 }
 
@@ -251,9 +278,9 @@ html, body {
 }
 
 .studio-btn-emerald {
-    background: rgba(5, 150, 105, 0.12);
-    border-color: rgba(5, 150, 105, 0.42);
-    color: #047857;
+    background: rgba(209, 250, 229, 0.78);
+    border-color: rgba(5, 150, 105, 0.50);
+    color: #065f46;
 }
 
 .studio-btn-emerald:hover:not(:disabled) {
@@ -262,9 +289,9 @@ html, body {
 }
 
 .studio-btn-marathon {
-    background: rgba(13, 148, 136, 0.12);
-    border-color: rgba(13, 148, 136, 0.45);
-    color: #0f766e;
+    background: rgba(204, 251, 241, 0.80);
+    border-color: rgba(13, 148, 136, 0.52);
+    color: #115e59;
 }
 
 .studio-btn-marathon:hover:not(:disabled) {
@@ -285,7 +312,7 @@ html, body {
     padding: 8px 11px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.82);
     color: var(--text-primary);
     font-size: 0.86rem;
     outline: none;
@@ -303,8 +330,8 @@ html, body {
 .guided-step-banner {
     font-size: 0.83rem;
     color: #0c4a6e;
-    background: linear-gradient(90deg, rgba(2, 132, 199, 0.10), rgba(5, 150, 105, 0.08));
-    border: 1px solid rgba(2, 132, 199, 0.25);
+    background: linear-gradient(90deg, rgba(224, 242, 254, 0.56), rgba(209, 250, 229, 0.50));
+    border: 1px solid rgba(2, 132, 199, 0.30);
     border-radius: var(--radius-md);
     padding: 9px 12px;
     line-height: 1.4;
@@ -334,7 +361,8 @@ html, body {
     flex-wrap: wrap;
 }
 
-.record-transport-card {
+.record-transport-card,
+.recorder-hero-card {
     position: relative;
     z-index: 30;
     overflow: visible;
@@ -376,7 +404,7 @@ html, body {
     padding: 0 14px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-strong);
-    background: #f8fafc;
+    background: var(--bg-control);
     color: var(--text-primary);
     font-size: 0.86rem;
     font-weight: 700;
@@ -389,17 +417,17 @@ html, body {
 }
 
 .t-btn:hover:not(:disabled) {
-    background: #e2e8f0;
+    background: var(--bg-control-hover);
 }
 
 .t-btn:disabled {
-    opacity: 0.38;
+    opacity: 0.52;
     cursor: not-allowed;
 }
 
 .t-btn-record {
-    background: rgba(220, 38, 38, 0.10);
-    border-color: rgba(220, 38, 38, 0.45);
+    background: rgba(254, 226, 226, 0.78);
+    border-color: rgba(220, 38, 38, 0.52);
     color: #b91c1c;
 }
 
@@ -465,8 +493,8 @@ html, body {
     flex: 1 1 320px;
     min-width: 260px;
     max-width: none;
-    background: #f8fafc;
-    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.46);
     border-radius: var(--radius-md);
     padding: 8px 14px 7px;
     display: flex;
@@ -501,7 +529,7 @@ html, body {
     font-size: 0.74rem;
     font-weight: 700;
     color: #0369a1;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.74);
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
     padding: 2px 7px;
@@ -558,8 +586,8 @@ html, body {
     height: 18px;
     display: block;
     border-radius: 5px;
-    background: #e2e8f0;
-    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: rgba(226, 232, 240, 0.56);
+    border: 1px solid rgba(15, 23, 42, 0.16);
     min-width: 80px;
 }
 
@@ -569,9 +597,9 @@ html, body {
     font-weight: 800;
     padding: 2px 6px;
     border-radius: 4px;
-    background: #e2e8f0;
+    background: rgba(226, 232, 240, 0.72);
     color: var(--text-muted);
-    border: 1px solid rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.16);
     flex-shrink: 0;
 }
 
@@ -609,6 +637,9 @@ html, body {
     padding: 0;
     overflow: hidden;
     gap: 0;
+    background: rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(3px) saturate(135%);
+    -webkit-backdrop-filter: blur(3px) saturate(135%);
 }
 
 .wave-header-bar {
@@ -618,7 +649,7 @@ html, body {
     gap: 10px;
     flex-wrap: wrap;
     padding: 9px 14px;
-    background: #f8fafc;
+    background: rgba(248, 250, 252, 0.44);
     border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -696,7 +727,7 @@ html, body {
     position: relative;
     width: 100%;
     height: 270px;
-    background: #f8fafc;
+    background: transparent;
 }
 
 #waveformCanvas {
@@ -727,12 +758,13 @@ html, body {
     max-width: 660px;
     padding: 11px 16px;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.90);
-    border: 1px solid rgba(2, 132, 199, 0.28);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(4px);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.22);
+    backdrop-filter: blur(8px) saturate(135%);
+    -webkit-backdrop-filter: blur(8px) saturate(135%);
     font-size: 0.81rem;
-    color: var(--text-secondary);
+    color: var(--text-primary);
 }
 
 .empty-hint-actions {
@@ -748,7 +780,7 @@ html, body {
     flex-direction: column;
     gap: 8px;
     padding: 10px 14px;
-    background: #f8fafc;
+    background: rgba(248, 250, 252, 0.48);
     border-top: 1px solid var(--border-subtle);
 }
 
@@ -772,7 +804,7 @@ html, body {
     padding: 6px 11px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: #ffffff;
+    background: var(--bg-control);
     color: var(--text-primary);
     font-size: 0.78rem;
     font-weight: 600;
@@ -876,8 +908,9 @@ html, body {
     padding: 18px 14px;
     text-align: center;
     border-radius: var(--radius-md);
-    border: 1px dashed var(--border-subtle);
-    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px dashed rgba(15, 23, 42, 0.28);
+    color: var(--text-primary);
     font-size: 0.83rem;
     line-height: 1.5;
 }
@@ -1062,7 +1095,7 @@ html, body {
     padding: 6px 10px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: #ffffff;
+    background: var(--bg-control);
     color: var(--text-primary);
     font-size: 0.8rem;
     font-weight: 600;
@@ -1428,14 +1461,14 @@ html, body {
     overflow: visible;
     flex: 1 0 auto;
     border-radius: var(--radius-md);
-    background: #f8fafc;
+    background: var(--bg-control);
     border: 1px solid var(--border-strong);
     box-shadow: none;
 }
 
 .studio-drawer.studio-drawer-inline[open] {
     border-color: var(--wave-cyan);
-    background: rgba(2, 132, 199, 0.08);
+    background: rgba(224, 242, 254, 0.86);
 }
 
 .studio-drawer.studio-drawer-inline > .drawer-summary {
@@ -1466,10 +1499,12 @@ html, body {
     max-width: min(360px, calc(100vw - 24px));
     max-height: 70dvh;
     overflow-y: auto;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-strong);
+    background: var(--bg-panel-strong);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--border-glass);
     border-radius: var(--radius-lg);
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 16px 40px rgba(2, 6, 23, 0.34);
     padding: 12px 14px 14px;
     gap: 10px;
 }
@@ -1569,8 +1604,9 @@ html, body {
     gap: 10px;
     flex-wrap: wrap;
     font-size: 0.76rem;
-    color: var(--text-muted);
-    border-top: 1px solid var(--border-subtle);
+    color: rgba(241, 245, 249, 0.92);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .footer-links {
@@ -1580,17 +1616,23 @@ html, body {
 }
 
 .ghost-link-btn {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: rgba(241, 245, 249, 0.95);
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
-    padding: 4px 6px;
+    padding: 4px 10px;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .ghost-link-btn:hover {
-    color: var(--text-primary);
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(255, 255, 255, 0.42);
+    color: #ffffff;
 }
 
 /* ==========================================================================
@@ -1614,7 +1656,9 @@ html, body {
     text-align: center;
     padding: 32px 24px;
     border-radius: var(--radius-lg);
-    background: var(--bg-panel);
+    background: var(--bg-panel-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 2px dashed var(--wave-cyan);
 }
 
@@ -1640,12 +1684,14 @@ html, body {
     max-width: 600px;
     max-height: 88dvh;
     overflow-y: auto;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-strong);
+    background: var(--bg-panel-strong);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--border-glass);
     border-radius: var(--radius-lg);
     padding: 22px;
     position: relative;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.38);
 }
 
 .modal-content h2 {
