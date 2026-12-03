@@ -46,7 +46,7 @@
         gtag('config', 'G-VGVP90K1M4');
     </script>
 
-    <link rel="stylesheet" href="studio.css?v=20261125_08">
+    <link rel="stylesheet" href="studio.css?v=20261203_01">
 
     <script type="application/ld+json">
     {
@@ -112,30 +112,6 @@
                         <span class="guided-step-sep" aria-hidden="true">→</span>
                         <span class="guided-step-item"><strong>Step 4:</strong> Navigate back to the <strong>MP3aud.io</strong> tab</span>
                     </span>
-                </div>
-
-                <div class="source-row">
-                    <button type="button" id="captureTabBtn" class="studio-btn studio-btn-primary">
-                        <span>🖥️</span>
-                        <span>Record Music Tab</span>
-                    </button>
-                    <button type="button" id="marathonModeBtn" class="studio-btn studio-btn-marathon" title="12h+ / Multi-Day Mode: pick a local Save Folder and flush each finished track directly to disk with flat browser RAM">
-                        <span>🏃</span>
-                        <span id="marathonModeLabel">Marathon (12h+)</span>
-                    </button>
-                    <button type="button" id="captureMicBtn" class="studio-btn">
-                        <span>🎙️</span>
-                        <span id="captureMicLabel">Use Mic</span>
-                    </button>
-                    <button type="button" id="openFileBtn" class="studio-btn">
-                        <span>📂</span>
-                        <span>Open Audio</span>
-                    </button>
-                    <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.webm" class="hidden">
-                    <button type="button" id="disconnectSourceBtn" class="studio-btn hidden" title="Disconnect capture source">
-                        <span>🔌</span>
-                        <span>Disconnect</span>
-                    </button>
                 </div>
 
                 <div class="transport-strip">
@@ -366,10 +342,16 @@
                         <span id="waveTrackTitle" class="wave-track-title">Live Stereo Wave — Ready to Record</span>
                     </div>
                     <div class="wave-header-meta">
+                        <button type="button" id="disconnectSourceBtn" class="tool-chip-btn hidden" title="Disconnect capture source">
+                            <span>🔌</span>
+                            <span>Disconnect</span>
+                        </button>
                         <span id="waveLiveViewBadge" class="wave-live-pill hidden">Live Scroll</span>
                         <span id="lcdFormatInfo" class="lcd-sub">44.1 kHz &bull; Stereo</span>
                     </div>
                 </div>
+
+                <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.webm" class="hidden">
 
                 <div class="waveform-canvas-wrap">
                     <canvas id="waveformCanvas"></canvas>
@@ -382,9 +364,13 @@
                                     <span>🖥️</span>
                                     <span>Record Music Tab</span>
                                 </button>
-                                <button type="button" id="emptyCaptureMicBtn" class="studio-btn studio-btn-primary studio-btn-compact hidden">
+                                <button type="button" id="marathonModeBtn" class="studio-btn studio-btn-marathon studio-btn-compact" title="12h+ / Multi-Day Mode: pick a local Save Folder and flush each finished track directly to disk with flat browser RAM">
+                                    <span>🏃</span>
+                                    <span id="marathonModeLabel">Marathon (12h+)</span>
+                                </button>
+                                <button type="button" id="captureMicBtn" class="studio-btn studio-btn-compact">
                                     <span>🎙️</span>
-                                    <span>Tap to Record</span>
+                                    <span id="captureMicLabel">Use Mic</span>
                                 </button>
                                 <button type="button" id="emptyOpenFileBtn" class="studio-btn studio-btn-compact">
                                     <span>📂</span>

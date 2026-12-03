@@ -346,8 +346,6 @@ html, body {
     justify-content: space-between;
     gap: 14px;
     flex-wrap: nowrap;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-subtle);
 }
 
 .transport-controls-col {
@@ -726,7 +724,7 @@ html, body {
     align-items: center;
     text-align: center;
     gap: 9px;
-    max-width: 500px;
+    max-width: 660px;
     padding: 11px 16px;
     border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.90);
@@ -1838,8 +1836,12 @@ html, body {
     .empty-hint-pill {
         padding: 10px 12px;
     }
-    .empty-hint-actions .studio-btn {
+    .empty-hint-actions {
         width: 100%;
+    }
+    .empty-hint-actions .studio-btn {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 0;
     }
     .track-row-main {
         flex-wrap: wrap;
