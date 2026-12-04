@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mp3audio-staging-frontend
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
